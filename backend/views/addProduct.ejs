@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Add Product</h2>
+
+  
+    <div class="alert alert-info">
+        Product ID will be generated automatically after saving
+    </div>
+
+    <form action="/add" method="POST">
+
+        <div class="mb-3">
+            <label>Product Name</label>
+            <input type="text" name="productName" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Size (comma separated)</label>
+            <input type="text" name="size" class="form-control" placeholder="S,M,L" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Price</label>
+            <input type="number" name="price" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Color (comma separated)</label>
+            <input type="text" name="color" class="form-control" placeholder="Red,Blue" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="desc" class="form-control" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Has Image?</label>
+            <select name="image" class="form-control">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Category</label>
+            <input type="text" name="category" class="form-control" required>
+        </div>
+
+        <button class="btn btn-success">Save</button>
+        <a href="/product" class="btn btn-secondary">Back</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trash</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Trash (Deleted Products)</h2>
+        <a href="/product" class="btn btn-secondary">Back</a>
+    </div>
+
+    <table class="table table-bordered text-center">
+
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Price</th>
+                <th>Color</th>
+                <th>Description</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Action</th>
+
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <% if(products.length > 0){ %>
+
+                <% products.forEach((p, i)=>{ %>
+                    <tr>
+                        <td><%= i + 1 %></td>
+
+                        <!-- Last 4 digits of MongoDB ID -->
+                        <td>
+                            #<%= p._id.toString().slice(-4).toUpperCase() %>
+                        </td>
+
+                        
+                        <td><%= p.productName %></td>
+
+                      
+                        <td><%= p.size.join(', ') %></td>
+
+                     
+                        <td>₹ <%= p.price %></td>
+
+                       
+                        <td><%= p.color.join(', ') %></td>
+
+                        
+                        <td><%= p.desc %></td>
+
+                        
+                        <td>
+                            <%= p.image ? "Yes" : "No" %>
+                        </td>
+
+                       
+                        <td><%= p.category %></td>
+
+                        <td>
+
+                           
+                            <a href="/recover/<%= p._id %>" 
+                               class="btn btn-success btn-sm">
+                                Recover
+                            </a>
+
+                          
+                            <a href="/permanent-delete/<%= p._id %>" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete permanently?')">
+                                Delete Forever
+                            </a>
+
+                        </td>
+                    </tr>
+                <% }) %>
+
+            <% } else { %>
+
+                <tr>
+                    <td colspan="5" class="text-danger">
+                        Trash is empty
+                    </td>
+                </tr>
+
+            <% } %>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
